@@ -18,7 +18,22 @@ struct Locomotive {
 };
 
 struct OperationInfo {
+    bool path_prepared = false;
+    bool train_planned = false;
 
+    bool loco_arrived = false;
+    bool loco_attached = false;
+
+    bool wagon_arrived = false;
+    bool wagon_placed_to_train = false;
+    bool wagon_sent_to_ring = false;
+
+    bool train_sent = false;
+
+    WagonType wagon_type = WagonType::kEmpty;
+    
+    size_t ring_size_after_event = 0;
+    size_t wagons_moved_from_ring = 0;
 };
 
 inline constexpr std::array<EventType, 17> kEventsBalanced = {
@@ -76,10 +91,10 @@ inline std::ostream& operator<<(std::ostream& os, TrainType train_type) {
     using namespace std::literals;
     switch (train_type) {
         case TrainType::kFreight:
-            os << "О"s;
+            os << "Г"s; 
             break;
         case TrainType::kDanger:
-            os << "Г"s;
+            os << "О"s; 
             break;
         case TrainType::kPass:
             os << "Л"s;

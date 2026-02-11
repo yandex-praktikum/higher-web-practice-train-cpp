@@ -29,3 +29,9 @@ enum class LocoType {
     kDiesel24,  // ДЛ-24
     kDiesel64,  // ТДЛ-64
 };
+
+enum class PathState {
+    kFree,
+    kReserved,
+    kOccupied
+};
